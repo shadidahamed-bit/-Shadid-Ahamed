@@ -3,140 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alexander Rivera • Profile</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/all.min.js"></script>
+    <title>Professional Ultimate Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap');
-
         :root {
-            --primary: #0f172a;
-            --accent: #3b82f6;
-            --text: #e2e8f0;
-            --card: #1e2937;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #818cf8;
+            --shadow-3d: 0 20px 50px rgba(0, 0, 0, 0.4), 
+                         inset 0 2px 2px rgba(255, 255, 255, 0.2),
+                         inset 0 -2px 2px rgba(0, 0, 0, 0.4);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
-            color: var(--text);
+            background: var(--bg-gradient);
             min-height: 100vh;
+            color: var(--text-main);
             overflow-x: hidden;
-        }
-
-        .container {
             display: flex;
-            min-height: 100vh;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 1rem;
         }
 
-        /* Sidebar */
-        .sidebar {
-            width: 280px;
-            background: rgba(15, 23, 42, 0.95);
-            border-right: 1px solid #334155;
-            padding: 2rem 1.5rem;
-            position: fixed;
-            height: 100vh;
-            overflow-y: auto;
-            z-index: 100;
+        /* App Container */
+        .app-container {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
         }
 
+        /* --- DASHBOARD VIEW --- */
+        #dashboard-view {
+            display: block;
+        }
+
+        /* 3D Floating Profile Header */
         .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
         }
 
-        .profile-pic-container {
-            width: 180px;
-            height: 180px;
-            margin: 0 auto 1rem;
+        .avatar-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin-bottom: 1.5rem;
             perspective: 1000px;
         }
 
-        .profile-pic {
+        .avatar {
             width: 100%;
             height: 100%;
             border-radius: 50%;
+            background: linear-gradient(45deg, #6366f1, #a855f7);
+            padding: 5px;
+            box-shadow: var(--shadow-3d);
+            transform: translateZ(20px) rotateX(10deg) rotateY(-10deg);
+            animation: float 6s ease-in-out infinite;
             object-fit: cover;
-            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
-            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-            border: 6px solid #3b82f6;
         }
 
-        .profile-pic:hover {
-            transform: rotateY(15deg) rotateX(15deg) scale(1.05);
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateX(10deg) rotateY(-10deg); }
+            50% { transform: translateY(-15px) rotateX(15deg) rotateY(-5deg); }
         }
 
-        .name {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
+        .profile-header h1 {
+            font-size: 2.5rem;
             font-weight: 700;
-            margin-bottom: 0.25rem;
-        }
-
-        .title {
-            color: #94a3b8;
-            font-size: 1rem;
-        }
-
-        .nav-menu {
-            list-style: none;
-        }
-
-        .nav-item {
+            letter-spacing: -0.5px;
             margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .nav-link {
+        .profile-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* 3D App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            padding: 12px 16px;
-            color: #cbd5e1;
-            text-decoration: none;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-            font-weight: 500;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
-        .nav-link:hover,
-        .nav-link.active {
-            background: rgba(59, 130, 246, 0.15);
-            color: #60a5fa;
-            transform: translateX(8px);
+        /* 3D Button Effect on Hover */
+        .grid-item:hover {
+            transform: translateY(-8px) scale(1.03);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-3d);
         }
 
-        .nav-link i {
-            width: 24px;
-            margin-right: 12px;
-            font-size: 1.2rem;
+        .grid-item i {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #a5b4fc, #e9d5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
         }
 
-        /* Main Content */
-        .main-content {
-            flex: 1;
-            margin-left: 280px;
-            padding: 2rem;
+        .grid-item:hover i {
+            transform: translateZ(10px) scale(1.1);
         }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
+        .grid-item span {
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
         }
 
-        .section {
+        /* --- SUB-PAGES VIEW --- */
+        .page-view {
             display: none;
             animation: fadeIn 0.4s ease forwards;
-        }
-
-        .section.active {
-            display: block;
         }
 
         @keyframes fadeIn {
@@ -144,394 +164,475 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .card {
-            background: var(--card);
-            border-radius: 16px;
-            padding: 2rem;
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
             margin-bottom: 2rem;
-            border: 1px solid #334155;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
         }
 
-        .grid {
+        .btn-back {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            background: var(--accent-color);
+            transform: translateX(-3px);
+        }
+
+        /* --- CONTENT STYLING INSIDE PAGES --- */
+        .content-layout {
+            line-height: 1.7;
+        }
+
+        .grid-2-col {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
         }
 
-        .skill-bar {
-            height: 8px;
-            background: #334155;
-            border-radius: 9999px;
-            overflow: hidden;
-            margin-top: 8px;
-        }
-
-        .skill-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #3b82f6, #60a5fa);
-            transition: width 1.5s ease;
-        }
-
-        /* 3D Icons */
-        .icon-3d {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 52px;
-            height: 52px;
-            background: linear-gradient(145deg, #1e2937, #334155);
-            border-radius: 14px;
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.4),
-                        inset 0 -4px 6px rgba(255,255,255,0.05);
-            transition: all 0.3s ease;
-            color: #60a5fa;
-            font-size: 1.5rem;
-        }
-
-        .icon-3d:hover {
-            transform: translateY(-8px) rotate(8deg) scale(1.1);
-            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5);
-        }
-
-        /* Family Tree */
-        .tree {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .tree-node {
-            position: relative;
-            padding: 12px 20px;
-            background: #1e2937;
+        .card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
             border-radius: 12px;
-            text-align: center;
-            margin: 20px auto;
-            width: fit-content;
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
         }
 
-        .tree-line {
-            position: absolute;
-            background: #475569;
-            width: 3px;
+        .card h3 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
         }
 
-        /* Media Grid */
-        .media-grid {
+        /* Media Box System */
+        .video-box, .image-gallery {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1rem;
         }
 
-        .media-item {
-            border-radius: 12px;
-            overflow: hidden;
+        .video-placeholder, .img-placeholder {
+            width: 100%;
+            height: 180px;
+            background: #000;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            border: 1px solid var(--glass-border);
             position: relative;
-            transition: transform 0.3s ease;
+            overflow: hidden;
         }
 
-        .media-item:hover {
-            transform: scale(1.04);
+        /* Family Tree Styling */
+        .tree-section {
+            margin-bottom: 2rem;
+        }
+        .tree-branch {
+            margin-left: 1.5rem;
+            border-left: 2px dashed var(--accent-color);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .tree-node {
+            margin: 0.75rem 0;
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            display: inline-block;
         }
 
-        .video-item::after {
-            content: "▶";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 2.5rem;
-            color: white;
-            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+        /* External Link Buttons */
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            color: #fff;
+            text-decoration: none;
+            margin: 0.5rem;
+            transition: 0.2s;
+        }
+        .link-btn:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
         }
 
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .sidebar {
-                width: 240px;
-            }
-            .main-content {
-                margin-left: 240px;
-            }
+        /* Badges/Tags for Skills */
+        .tag {
+            display: inline-block;
+            background: rgba(129, 140, 248, 0.2);
+            border: 1px solid var(--accent-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin: 0.25rem;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Sidebar -->
-        <div class="sidebar">
+
+    <div class="app-container">
+        
+        <div id="dashboard-view">
             <div class="profile-header">
-                <div class="profile-pic-container">
-                    <img src="https://picsum.photos/id/64/600/600" alt="Alexander Rivera" class="profile-pic">
+                <div class="avatar-container">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Profile Avatar" class="avatar">
                 </div>
-                <div class="name">Alexander Rivera</div>
-                <div class="title">Senior Product Designer &amp; Engineer</div>
-                <p style="font-size: 0.9rem; color: #64748b; margin-top: 8px;">San Francisco, CA • Open to opportunities</p>
+                <h1>Alex Mercer</h1>
+                <p>Senior Full-Stack Developer & Creative Tech Creator</p>
             </div>
 
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="#" onclick="showSection('dashboard')" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a></li>
-                <li class="nav-item"><a href="#" onclick="showSection('about')" class="nav-link"><i class="fas fa-user"></i> About</a></li>
-                <li class="nav-item"><a href="#" onclick="showSection('skills')" class="nav-link"><i class="fas fa-chart-bar"></i> Skills</a></li>
-                <li class="nav-item"><a href="#" onclick="showSection('projects')" class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a></li>
-                <li class="nav-item"><a href="#" onclick="showSection('works')" class="nav-link"><i class="fas fa-briefcase"></i> Works</a></li>
-                <li class="nav-item"><a href="#" onclick="showSection('education')" class="nav-link"><i class="fas fa-graduation-cap"></i> Education</a></li>
-                <li class="nav-item"><a href="#" onclick="showSection('achievements')" class="nav-link"><i class="fas fa-trophy"></i> Achievements</a></li>
-                <li class="nav-item"><a href="#" onclick="showSection('media')" class="nav-link"><i class="fas fa-photo-video"></i> Media</a></li>
-                <li class="nav-item"><a href="#" onclick="showSection('family')" class="nav-link"><i class="fas fa-users"></i> Family Tree</a></li>
-                <li class="nav-item"><a href="#" onclick="showSection('social')" class="nav-link"><i class="fas fa-share-alt"></i> Social Links</a></li>
-                <li class="nav-item"><a href="#" onclick="showSection('contacts')" class="nav-link"><i class="fas fa-address-book"></i> Contacts</a></li>
-            </ul>
-
-            <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid #334155; font-size: 0.8rem; color: #64748b;">
-                Last updated: July 2026
+            <div class="app-grid">
+                <div class="grid-item" onclick="openPage('videos')">
+                    <i class="fa-solid fa-video"></i>
+                    <span>My Videos</span>
+                </div>
+                <div class="grid-item" onclick="openPage('images')">
+                    <i class="fa-solid fa-images"></i>
+                    <span>Photo Gallery</span>
+                </div>
+                <div class="grid-item" onclick="openPage('works')">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Experience / Works</span>
+                </div>
+                <div class="grid-item" onclick="openPage('skills')">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>Expertise Skills</span>
+                </div>
+                <div class="grid-item" onclick="openPage('education')">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Education</span>
+                </div>
+                <div class="grid-item" onclick="openPage('certificates')">
+                    <i class="fa-solid fa-file-certificate"></i>
+                    <span>Certificates</span>
+                </div>
+                <div class="grid-item" onclick="openPage('awards')">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Crests & Medals</span>
+                </div>
+                <div class="grid-item" onclick="openPage('projects')">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Projects</span>
+                </div>
+                <div class="grid-item" onclick="openPage('hobbies')">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Hobbies</span>
+                </div>
+                <div class="grid-item" onclick="openPage('griefs')">
+                    <i class="fa-solid fa-cloud-showers-heavy"></i>
+                    <span>Griefs & Losses</span>
+                </div>
+                <div class="grid-item" onclick="openPage('socials')">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <span>Other Accounts</span>
+                </div>
+                <div class="grid-item" onclick="openPage('relationships')">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span>Friends & Foes</span>
+                </div>
+                <div class="grid-item" onclick="openPage('family-tree')">
+                    <i class="fa-solid fa-sitemap"></i>
+                    <span>Family Lineage</span>
+                </div>
+                <div class="grid-item" onclick="openPage('contact')">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Contact Options</span>
+                </div>
             </div>
         </div>
 
-        <!-- Main Content -->
-        <div class="main-content">
-            <!-- Dashboard -->
-            <div id="dashboard" class="section active">
-                <div class="header">
-                    <h1>Welcome back, Alexander</h1>
-                    <div style="display: flex; gap: 12px;">
-                        <button onclick="alert('Message feature coming soon!')" style="padding: 10px 20px; background: #334155; border: none; border-radius: 9999px; color: white; cursor: pointer;">Message</button>
-                        <button onclick="alert('Edit profile coming soon!')" style="padding: 10px 20px; background: #3b82f6; border: none; border-radius: 9999px; color: white; cursor: pointer;">Edit Profile</button>
-                    </div>
+        <div id="page-videos" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Video Showcases</h2>
+            </div>
+            <div class="content-layout video-box">
+                <div class="video-placeholder">
+                    <iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video 1" frameborder="0" allowfullscreen></iframe>
                 </div>
-
-                <div class="grid">
-                    <div class="card">
-                        <h3>Quick Stats</h3>
-                        <div style="display: flex; justify-content: space-around; margin-top: 1.5rem; text-align: center;">
-                            <div><div style="font-size: 2.2rem; font-weight: 700; color: #60a5fa;">87</div><div style="font-size: 0.85rem; color: #94a3b8;">Projects</div></div>
-                            <div><div style="font-size: 2.2rem; font-weight: 700; color: #60a5fa;">42</div><div style="font-size: 0.85rem; color: #94a3b8;">Certificates</div></div>
-                            <div><div style="font-size: 2.2rem; font-weight: 700; color: #60a5fa;">19</div><div style="font-size: 0.85rem; color: #94a3b8;">Connections</div></div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <h3>Recent Activity</h3>
-                        <ul style="margin-top: 1rem; line-height: 2.2;">
-                            <li>● Uploaded new reel: "UI Animation Experiments"</li>
-                            <li>● Completed "Advanced Figma Mastery" certificate</li>
-                            <li>● Added 3 new family members to tree</li>
-                        </ul>
-                    </div>
+                <div class="video-placeholder">
+                    <div style="text-align:center;"><i class="fa-solid fa-play" style="font-size: 2rem;"></i><br>Production Reel 2</div>
                 </div>
             </div>
+        </div>
 
-            <!-- About -->
-            <div id="about" class="section">
+        <div id="page-images" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Photo Gallery</h2>
+            </div>
+            <div class="content-layout image-gallery">
+                <div class="img-placeholder"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Gallery 1"></div>
+                <div class="img-placeholder"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=300&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Gallery 2"></div>
+                <div class="img-placeholder"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=300&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Gallery 3"></div>
+            </div>
+        </div>
+
+        <div id="page-works" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Work & Professional Experience</h2>
+            </div>
+            <div class="content-layout grid-2-col">
                 <div class="card">
-                    <h2>About Me</h2>
-                    <p style="line-height: 1.8; font-size: 1.1rem; margin-top: 1rem;">
-                        Passionate designer and engineer with 12+ years of experience crafting digital experiences that matter. 
-                        Currently leading design systems at Nebula Labs. When I'm not designing, I'm exploring photography, hiking, and building mechanical keyboards.
-                    </p>
-                    <div style="margin-top: 2rem;">
-                        <strong>Hobbies:</strong> Photography, Mechanical Keyboards, Trail Running, Chess, Vintage Film Cameras
-                    </div>
+                    <h3>Lead Full Stack Architect</h3>
+                    <p><strong>Tech Corp Inc. (2024 - Present)</strong></p>
+                    <p>Spearheading migration to scalable microservices systems, managing agile developer pods, and enhancing web metrics.</p>
                 </div>
-            </div>
-
-            <!-- Skills -->
-            <div id="skills" class="section">
                 <div class="card">
-                    <h2>Skills &amp; Expertise</h2>
-                    <div class="grid">
-                        <div>
-                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span>UI/UX Design</span><span>95%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" style="width: 95%"></div></div>
-                        </div>
-                        <div>
-                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span>Frontend Development</span><span>88%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" style="width: 88%"></div></div>
-                        </div>
-                        <div>
-                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span>3D Modeling</span><span>75%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" style="width: 75%"></div></div>
-                        </div>
-                        <div>
-                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span>Product Strategy</span><span>92%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" style="width: 92%"></div></div>
-                        </div>
-                    </div>
+                    <h3>Senior Software Engineer</h3>
+                    <p><strong>Global Dev Studio (2021 - 2024)</strong></p>
+                    <p>Constructed interactive web applications using enterprise single page layers, and integrated analytical engines.</p>
                 </div>
             </div>
+        </div>
 
-            <!-- Projects -->
-            <div id="projects" class="section">
-                <h2 style="margin-bottom: 1.5rem;">Featured Projects</h2>
-                <div class="grid">
-                    <div class="card">
-                        <h3>Orbit Dashboard</h3>
-                        <p>Real-time analytics platform used by 40k+ monthly users.</p>
-                        <div style="margin-top: 1rem; color: #60a5fa;">View Case Study →</div>
-                    </div>
-                    <div class="card">
-                        <h3>Lumina Mobile App</h3>
-                        <p>Meditation &amp; mindfulness experience with 3D environments.</p>
-                    </div>
-                </div>
+        <div id="page-skills" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Technical & Creative Skills</h2>
             </div>
+            <div class="content-layout card">
+                <h3>Frontend</h3>
+                <span class="tag">HTML5 / CSS3</span><span class="tag">JavaScript (ES6+)</span><span class="tag">React / Next.js</span><span class="tag">Tailwind CSS</span>
+                <br><br>
+                <h3>Backend & Database</h3>
+                <span class="tag">Node.js</span><span class="tag">Python (FastAPI)</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span>
+                <br><br>
+                <h3>DevOps & Methods</h3>
+                <span class="tag">Docker</span><span class="tag">AWS Cloud Ecosystem</span><span class="tag">CI/CD Automation Pipelines</span><span class="tag">Git Architecture</span>
+            </div>
+        </div>
 
-            <!-- Works -->
-            <div id="works" class="section">
+        <div id="page-education" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Educational Background</h2>
+            </div>
+            <div class="content-layout grid-2-col">
                 <div class="card">
-                    <h2>Professional Experience</h2>
-                    <div style="margin-top: 1.5rem;">
-                        <strong>Senior Product Designer</strong> — Nebula Labs (2023–Present)<br>
-                        <span style="color: #94a3b8;">San Francisco</span>
-                    </div>
-                    <!-- Add more entries as needed -->
+                    <h3>M.S. in Computer Science</h3>
+                    <p>Stanford University | 2019 - 2021</p>
+                    <p>Focused on Autonomous Distributed Ledger Systems & Predictive Machine AI Networks.</p>
                 </div>
-            </div>
-
-            <!-- Education -->
-            <div id="education" class="section">
                 <div class="card">
-                    <h2>Education</h2>
-                    <p><strong>Stanford University</strong> — M.S. Human-Computer Interaction (2016)</p>
-                    <p><strong>UC Berkeley</strong> — B.S. Design + Computer Science (2014)</p>
+                    <h3>B.S. in Computer Engineering</h3>
+                    <p>MIT | 2015 - 2019</p>
+                    <p>Graduated with Magna Cum Laude honors.</p>
                 </div>
             </div>
+        </div>
 
-            <!-- Achievements -->
-            <div id="achievements" class="section">
-                <h2 style="margin-bottom: 1.5rem;">Achievements &amp; Awards</h2>
-                <div class="grid">
-                    <div class="card" style="text-align: center;">
-                        <div class="icon-3d" style="margin: 0 auto 1rem; font-size: 2rem;">🏆</div>
-                        <strong>AWWWARDS SOTD</strong><br>
-                        <small>Orbit Dashboard</small>
-                    </div>
-                    <div class="card" style="text-align: center;">
-                        <div class="icon-3d" style="margin: 0 auto 1rem; font-size: 2rem;">🏅</div>
-                        <strong>Adobe Design Award</strong>
-                    </div>
+        <div id="page-certificates" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Achieved Certificates</h2>
+            </div>
+            <div class="content-layout framework grid-2-col">
+                <div class="card"><h3>AWS Certified Solutions Architect</h3><p>Issuer: Amazon Web Services</p></div>
+                <div class="card"><h3>Advanced Full Stack Deployment Engineer</h3><p>Issuer: Meta Inc. Professional Academy</p></div>
+            </div>
+        </div>
+
+        <div id="page-awards" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Crests & Medals</h2>
+            </div>
+            <div class="content-layout grid-2-col">
+                <div class="card"><h3>🥇 1st Place - Global Hackathon (2025)</h3><p>Awarded for building decentralized crisis-response utility framework.</p></div>
+                <div class="card"><h3>🏅 National Mathematical Olympiad Silver Medal</h3><p>Recognized for critical analytical problem solving matrixes.</p></div>
+            </div>
+        </div>
+
+        <div id="page-projects" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Featured Open Source Projects</h2>
+            </div>
+            <div class="content-layout grid-2-col">
+                <div class="card">
+                    <h3>Project OmniOS</h3>
+                    <p>A web-based interactive sandbox mocking multi-kernel processing units directly via pure client browser pipelines.</p>
+                </div>
+                <div class="card">
+                    <h3>NeuralRender Engine</h3>
+                    <p>Lightweight 3D procedural object engine rendering fast web GL assets with basic generative prompts.</p>
                 </div>
             </div>
+        </div>
 
-            <!-- Media -->
-            <div id="media" class="section">
-                <h2 style="margin-bottom: 1.5rem;">Media Gallery</h2>
+        <div id="page-hobbies" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Hobbies & Interests</h2>
+            </div>
+            <div class="content-layout card">
+                <ul>
+                    <li>🌌 **Astrophotography:** Spending clear dark nights capturing deep space nebula maps.</li>
+                    <li>🎹 **Synthesizer Composition:** Building generative ambient lo-fi synth scores.</li>
+                    <li>⛰️ **High Altitude Mountaineering:** Conquering Technical Class 4 & 5 routes safely.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="page-griefs" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Griefs & Hardships</h2>
+            </div>
+            <div class="content-layout card">
+                <p>Every life story includes valleys along with its peaks. Sharing these shapes true resilience:</p><br>
+                <ul>
+                    <li>🥀 Loss of my beloved grandfather and lifelong mentor (2020) who taught me my first lines of assembly code.</li>
+                    <li>📉 The sudden structural failure and bankruptcy liquidation of my first micro startup during initial seeding runs.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="page-socials" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Connected Ecosystems</h2>
+            </div>
+            <div class="content-layout">
+                <a href="https://github.com" target="_blank" class="link-btn"><i class="fa-brands fa-github"></i> GitHub Profile</a>
+                <a href="https://linkedin.com" target="_blank" class="link-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn Network</a>
+                <a href="https://twitter.com" target="_blank" class="link-btn"><i class="fa-brands fa-x-twitter"></i> X Ecosystem</a>
+            </div>
+        </div>
+
+        <div id="page-relationships" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Inner Circle & Rivalries</h2>
+            </div>
+            <div class="content-layout grid-2-col">
+                <div class="card">
+                    <h3>🤝 The Allied Network (Friends)</h3>
+                    <p>• <strong>Sarah Jenkins:</strong> Co-founder and trusted design vanguard.</p>
+                    <p>• <strong>David Chen:</strong> Legendary systems engineer, emergency troubleshooter.</p>
+                </div>
+                <div class="card">
+                    <h3>⚡ The Rivalries (Foes)</h3>
+                    <p>• <strong>The Procrastination Bug:</strong> My oldest and worst structural adversary.</p>
+                    <p>• <strong>Legacy Codebases:</strong> Undocumented architectures left behind with zero test suites.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-family-tree" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Lineage Graph</h2>
+            </div>
+            <div class="content-layout">
                 
-                <h3 style="margin: 1.5rem 0 1rem;">Videos</h3>
-                <div class="media-grid">
-                    <div class="media-item video-item" style="background: url('https://picsum.photos/id/201/600/400') center/cover; height: 220px; cursor: pointer;" onclick="alert('Video would play here in full version')"></div>
-                    <div class="media-item video-item" style="background: url('https://picsum.photos/id/237/600/400') center/cover; height: 220px; cursor: pointer;" onclick="alert('Video would play here in full version')"></div>
-                </div>
-
-                <h3 style="margin: 2rem 0 1rem;">Photos</h3>
-                <div class="media-grid">
-                    <div class="media-item" style="background: url('https://picsum.photos/id/1015/600/400') center/cover; height: 220px;"></div>
-                    <div class="media-item" style="background: url('https://picsum.photos/id/133/600/400') center/cover; height: 220px;"></div>
-                </div>
-            </div>
-
-            <!-- Family Tree -->
-            <div id="family" class="section">
                 <div class="card">
-                    <h2>Family Tree</h2>
-                    <div class="tree" style="margin-top: 2rem;">
-                        <!-- Simplified 5-gen paternal + 3-gen maternal tree -->
-                        <div style="text-align: center; margin-bottom: 40px;">
-                            <div class="tree-node">Great-Great-Grandfather Rivera<br><small>1892–1968</small></div>
-                            <div style="height: 40px; width: 3px; background: #475569; margin: 0 auto;"></div>
-                            <div class="tree-node">Great-Grandfather Rivera<br><small>1921–1999</small></div>
-                            <div style="height: 40px; width: 3px; background: #475569; margin: 0 auto;"></div>
-                            <div class="tree-node">Grandfather Rivera<br><small>1950–2015</small></div>
-                            <div style="height: 40px; width: 3px; background: #475569; margin: 0 auto;"></div>
-                            <div class="tree-node" style="background: #334155;">Father: Miguel Rivera<br><small>1978–</small></div>
-                            <div style="height: 40px; width: 3px; background: #475569; margin: 0 auto;"></div>
-                            <div class="tree-node" style="background: #1e40af; color: white;">Alexander Rivera<br><small>1995–</small></div>
+                    <h3>Core Family Nucleus</h3>
+                    <p>👨‍👦 <strong>Parents:</strong> Arthur Mercer & Eleanor Vance</p>
+                    <p>👧 <strong>Siblings:</strong> Clara Mercer (Software Architect), Julian Mercer (Aerospace Designer)</p>
+                </div>
+                <br>
+
+                <div class="card">
+                    <h3>👴 Paternal Lineage (5 Generations)</h3>
+                    <div class="tree-section">
+                        <div class="tree-node">1st Gen (Father): Arthur Mercer</div>
+                        <div class="tree-branch">
+                            <div class="tree-node">2nd Gen (Grandfather): Charles Mercer</div>
+                            <div class="tree-branch">
+                                <div class="tree-node">3rd Gen (Great-Grandfather): Edward Mercer</div>
+                                <div class="tree-branch">
+                                    <div class="tree-node">4th Gen (2x Great-Grandfather): Thaddeus Mercer</div>
+                                    <div class="tree-branch">
+                                        <div class="tree-node">5th Gen (3x Great-Grandfather): Benedict Mercer (b. 1892)</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <p style="text-align: center; color: #64748b; margin-top: 2rem;">Maternal side (3 generations) available in expanded view</p>
                     </div>
                 </div>
-            </div>
+                <br>
 
-            <!-- Social -->
-            <div id="social" class="section">
                 <div class="card">
-                    <h2>Connected Accounts</h2>
-                    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem;">
-                        <a href="#" class="icon-3d" style="font-size: 1.8rem;" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
-                        <a href="#" class="icon-3d" style="font-size: 1.8rem;" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" class="icon-3d" style="font-size: 1.8rem;" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="icon-3d" style="font-size: 1.8rem;" title="Behance"><i class="fab fa-behance"></i></a>
-                        <a href="#" class="icon-3d" style="font-size: 1.8rem;" title="GitHub"><i class="fab fa-github"></i></a>
+                    <h3>👵 Maternal Lineage (3 Generations)</h3>
+                    <div class="tree-section">
+                        <div class="tree-node">1st Gen (Mother): Eleanor Vance</div>
+                        <div class="tree-branch">
+                            <div class="tree-node">2nd Gen (Maternal Grandmother): Beatrice Vance</div>
+                            <div class="tree-branch">
+                                <div class="tree-node">3rd Gen (Maternal Great-Grandmother): Evelyn Vance (b. 1921)</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Contacts -->
-            <div id="contacts" class="section">
-                <div class="card">
-                    <h2>Contact Options</h2>
-                    <p><strong>Email:</strong> alex@riveradesign.co</p>
-                    <p><strong>Phone:</strong> +1 (415) 555-0182</p>
-                    <p><strong>Calendly:</strong> calendly.com/alexrivera</p>
-                </div>
             </div>
         </div>
+
+        <div id="page-contact" class="page-view">
+            <div class="page-header">
+                <button class="btn-back" onclick="closePage()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Initiate Connection</h2>
+            </div>
+            <div class="content-layout card">
+                <p>Feel free to reach out via these secure communication protocols:</p><br>
+                <p>📧 <strong>Secure Main Frame Mail:</strong> contact@alexmercer.dev</p>
+                <p>💼 <strong>Corporate Operations Space:</strong> operations@mercertech.io</p>
+                <p>🏢 <strong>Physical Hub Coordinate:</strong> Silicon Valley Office Tower Floor 42, San Francisco, CA</p>
+            </div>
+        </div>
+
     </div>
 
     <script>
-        function showSection(sectionId) {
-            // Hide all sections
-            document.querySelectorAll('.section').forEach(section => {
-                section.classList.remove('active');
-            });
-            
-            // Show selected
-            const activeSection = document.getElementById(sectionId);
-            if (activeSection) activeSection.classList.add('active');
-            
-            // Update active nav
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('onclick').includes(sectionId)) {
-                    link.classList.add('active');
-                }
-            });
-        }
+        // Track the current open application view status
+        let openPageId = null;
 
-        // Initialize skill bars animation
-        function animateSkills() {
-            const fills = document.querySelectorAll('.skill-fill');
-            fills.forEach(fill => {
-                const width = fill.style.width;
-                fill.style.width = '0%';
-                setTimeout(() => {
-                    fill.style.width = width;
-                }, 300);
-            });
-        }
-
-        // Keyboard navigation
-        document.addEventListener('keydown', function(e) {
-            if (e.key === '/' && document.activeElement.tagName !== "INPUT") {
-                e.preventDefault();
-                alert("Search coming in full version ✨");
+        function openPage(pageName) {
+            // Hide dashboard
+            document.getElementById('dashboard-view').style.display = 'none';
+            
+            // Generate full targeted ID 
+            const targetPageId = 'page-' + pageName;
+            
+            // Display targeted hidden app element
+            const activePage = document.getElementById(targetPageId);
+            if(activePage) {
+                activePage.style.display = 'block';
+                openPageId = targetPageId;
+                // Smooth scroll to top when page changes
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-        });
+        }
 
-        // Auto animate on load
-        window.onload = function() {
-            setTimeout(animateSkills, 800);
-            
-            // Demo: auto open media after 4s
-            setTimeout(() => {
-                if (Math.random() > 0.7) {
-                    // showSection('media');
-                }
-            }, 4000);
-        };
-
-        console.log('%c✅ Full profile website ready. Pure HTML + CSS + JS.', 'color: #60a5fa; font-size: 14px;');
+        function closePage() {
+            if (openPageId) {
+                // Hide current active panel view
+                document.getElementById(openPageId).style.display = 'none';
+                openPageId = null;
+            }
+            // Display main app grid module dashboard back out safely
+            document.getElementById('dashboard-view').style.display = 'block';
+        }
     </script>
 </body>
 </html>
